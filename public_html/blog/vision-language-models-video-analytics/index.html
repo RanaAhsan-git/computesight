@@ -1,0 +1,321 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vision-Language Models (VLMs) for Video Analytics Explained | ComputeSight</title>
+  <meta name="description" content="How vision-language models are changing computer vision: where VLMs shine, their limitations, and the detector + VLM cascade used in production video analytics." />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://www.computesight.com/blog/vision-language-models-video-analytics/" />
+  <meta name="theme-color" content="#ffffff" />
+  <meta property="og:site_name" content="ComputeSight" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Vision-Language Models (VLMs) for Video Analytics Explained | ComputeSight" />
+  <meta property="og:description" content="How vision-language models are changing computer vision: where VLMs shine, their limitations, and the detector + VLM cascade used in production video analytics." />
+  <meta property="og:url" content="https://www.computesight.com/blog/vision-language-models-video-analytics/" />
+  <meta property="og:image" content="https://www.computesight.com/assets/og/vision-language-models-video-analytics.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Vision-Language Models (VLMs) for Video Analytics Explained | ComputeSight" />
+  <meta name="twitter:description" content="How vision-language models are changing computer vision: where VLMs shine, their limitations, and the detector + VLM cascade used in production video analytics." />
+  <meta name="twitter:image" content="https://www.computesight.com/assets/og/vision-language-models-video-analytics.png" />
+  <meta property="article:published_time" content="2026-11-18" />
+  <meta property="article:modified_time" content="2026-11-18" />
+  <meta property="article:section" content="AI Trends" />
+  <meta property="article:tag" content="vision language models" />
+  <meta property="article:tag" content="VLM" />
+  <meta property="article:tag" content="multimodal AI" />
+  <meta property="article:tag" content="VLM video analytics" />
+  <meta property="article:tag" content="visual question answering" />
+  <link rel="icon" href="../../assets/favicon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="../../assets/apple-touch-icon.png" />
+  <link rel="manifest" href="../../site.webmanifest" />
+  <link rel="alternate" type="application/rss+xml" title="ComputeSight Insights" href="../../blog/feed.xml" />
+  <script>(function(){var d=document.documentElement;d.classList.add("js");setTimeout(function(){d.classList.add("hero-play")},5000);try{var n=performance.getEntriesByType("navigation")[0],t=n&&n.type,r=document.referrer,i=r&&new URL(r).origin===location.origin;if(t==="back_forward"||(i&&t!=="reload"))d.classList.add("intro-seen")}catch(e){}})()</script>
+  <link rel="preload" href="../../assets/fonts/inter-var.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="../../css/styles.css?v=15ca296fd4" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Vision-Language Models for Video: What VLMs Can (and Can't) Do Yet", "description": "How vision-language models are changing computer vision: where VLMs shine, their limitations, and the detector + VLM cascade used in production video analytics.", "image": ["https://www.computesight.com/assets/og/vision-language-models-video-analytics.png"], "datePublished": "2026-11-18", "dateModified": "2026-11-18", "author": {"@type": "Organization", "name": "ComputeSight", "url": "https://www.computesight.com/", "logo": {"@type": "ImageObject", "url": "https://www.computesight.com/assets/logo-512.png", "width": 512, "height": 512}}, "publisher": {"@type": "Organization", "name": "ComputeSight", "url": "https://www.computesight.com/", "logo": {"@type": "ImageObject", "url": "https://www.computesight.com/assets/logo-512.png", "width": 512, "height": 512}}, "mainEntityOfPage": {"@type": "WebPage", "@id": "https://www.computesight.com/blog/vision-language-models-video-analytics/"}, "url": "https://www.computesight.com/blog/vision-language-models-video-analytics/", "articleSection": "AI Trends", "keywords": "vision language models, VLM, multimodal AI, VLM video analytics, visual question answering", "wordCount": 978, "inLanguage": "en"}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Home", "item": "https://www.computesight.com/"}, {"@type": "ListItem", "position": 2, "name": "Blog", "item": "https://www.computesight.com/blog/"}, {"@type": "ListItem", "position": 3, "name": "Vision-Language Models for Video: What VLMs Can (and Can't) Do Yet", "item": "https://www.computesight.com/blog/vision-language-models-video-analytics/"}]}</script>
+</head>
+<body data-root="../../">
+  <div class="intro" aria-hidden="true"><div class="intro-bg"></div><div class="intro-logo"><svg class="lg lg-stack" viewBox="0 0 288.00 282.32" aria-hidden="true" focusable="false"><g class="lg-mark"><g class="lg-frame"><path class="lg-k lg-k1" d="M17 69V17H83"/><path class="lg-k lg-k2" d="M205 17H271V69"/><path class="lg-k lg-k3" d="M271 147V199H205"/><path class="lg-k lg-k4" d="M83 199H17V147"/></g><g class="lg-cs" transform="translate(61 58)"><path class="lg-c" pathLength="1" d="M66 32V10H10V90H66V68"/><path class="lg-s" pathLength="1" transform="translate(90 0)" d="M66 32V10H10V50H66V90H10V68"/><rect class="lg-scan" x="-8" y="-3" width="182" height="6"/></g></g><clipPath id="lg-wclip"><rect x="7.9" y="235.2" width="272.2" height="39.2"/></clipPath><g class="lg-word" clip-path="url(#lg-wclip)"><path class="lg-w1 lg-ch" d="M 23.4 265.6 Q 20.5 265.6 18.1 264.7 Q 15.6 263.7 13.8 262 Q 12 260.3 11 258 Q 10 255.6 10 252.8 Q 10 250 11 247.7 Q 12 245.3 13.8 243.6 Q 15.6 241.9 18.1 241 Q 20.5 240 23.4 240 Q 26.6 240 29.2 241.1 Q 31.9 242.3 33.6 244.4 L 29.9 247.8 Q 28.7 246.4 27.1 245.6 Q 25.6 244.9 23.7 244.9 Q 22 244.9 20.5 245.5 Q 19.1 246 18 247.1 Q 17 248.1 16.4 249.6 Q 15.8 251.1 15.8 252.8 Q 15.8 254.6 16.4 256 Q 17 257.5 18 258.5 Q 19.1 259.6 20.5 260.2 Q 22 260.8 23.7 260.8 Q 25.6 260.8 27.1 260 Q 28.7 259.3 29.9 257.8 L 33.6 261.2 Q 31.9 263.3 29.2 264.5 Q 26.6 265.6 23.4 265.6 Z"/><path class="lg-w1 lg-ch" d="M 45.8 265.5 Q 42.8 265.5 40.4 264.2 Q 38.1 262.9 36.7 260.7 Q 35.4 258.5 35.4 255.7 Q 35.4 252.8 36.7 250.6 Q 38.1 248.4 40.4 247.2 Q 42.8 245.9 45.8 245.9 Q 48.8 245.9 51.2 247.2 Q 53.5 248.4 54.9 250.6 Q 56.2 252.8 56.2 255.7 Q 56.2 258.5 54.9 260.7 Q 53.5 262.9 51.2 264.2 Q 48.8 265.5 45.8 265.5 Z M 45.8 260.9 Q 47.2 260.9 48.3 260.3 Q 49.4 259.7 50 258.5 Q 50.6 257.3 50.6 255.7 Q 50.6 254 50 252.8 Q 49.4 251.7 48.3 251 Q 47.2 250.4 45.8 250.4 Q 44.4 250.4 43.3 251 Q 42.2 251.7 41.6 252.8 Q 40.9 254 40.9 255.7 Q 40.9 257.3 41.6 258.5 Q 42.2 259.7 43.3 260.3 Q 44.4 260.9 45.8 260.9 Z"/><path class="lg-w1 lg-ch" d="M 59.9 265.1914554051565V246.17249803749965H65.17766483816445V251.36050434472565 L 64.2 249.8 Q 65.2 247.9 67 246.9 Q 68.8 245.9 71.1 245.9 Q 73.8 245.9 75.7 247.2 Q 77.7 248.5 78.3 251.3 L 76.4 250.7 Q 77.3 248.5 79.4 247.2 Q 81.5 245.9 84.3 245.9 Q 86.5 245.9 88.3 246.8 Q 90 247.7 91 249.5 Q 92 251.4 92 254.31015898183455V265.1914554051565H86.5169301226322V255.13432758373867 Q 86.5 252.8 85.6 251.7 Q 84.6 250.7 82.9 250.7 Q 81.7 250.7 80.7 251.2 Q 79.8 251.8 79.3 252.8 Q 78.7 253.9 78.7 255.64511806144944V265.1914554051565H73.21999948181413V255.13432758373867 Q 73.2 252.8 72.3 251.7 Q 71.3 250.7 69.6 250.7 Q 68.4 250.7 67.4 251.2 Q 66.5 251.8 66 252.8 Q 65.4 253.9 65.4 255.64511806144944V265.1914554051565 Z"/><path class="lg-w1 lg-ch" d="M 108.2 265.5 Q 105.8 265.5 104 264.4 Q 102.2 263.3 101.2 261.2 Q 100.2 259 100.2 255.7 Q 100.2 252.3 101.2 250.2 Q 102.1 248 103.9 247 Q 105.7 245.9 108.2 245.9 Q 110.9 245.9 113.1 247.1 Q 115.2 248.3 116.5 250.5 Q 117.7 252.7 117.7 255.7 Q 117.7 258.7 116.5 260.9 Q 115.2 263.1 113.1 264.3 Q 110.9 265.5 108.2 265.5 Z M 97 272.0502432859895V246.17249803749965H102.26461580205026V250.0687210743172 L 102.2 255.7 L 102.5 261.3519200177213V272.0502432859895 Z M 107.3 260.9 Q 108.7 260.9 109.7 260.3 Q 110.8 259.7 111.5 258.5 Q 112.1 257.3 112.1 255.7 Q 112.1 254 111.5 252.9 Q 110.8 251.7 109.7 251 Q 108.7 250.4 107.3 250.4 Q 105.9 250.4 104.8 251 Q 103.7 251.7 103.1 252.9 Q 102.4 254 102.4 255.7 Q 102.4 257.3 103.1 258.5 Q 103.7 259.7 104.8 260.3 Q 105.9 260.9 107.3 260.9 Z"/><path class="lg-w1 lg-ch" d="M 129.4 265.5 Q 127 265.5 125.2 264.6 Q 123.3 263.6 122.3 261.7 Q 121.3 259.8 121.3 256.91357942053895V246.17249803749965H126.78546726497883V256.0894108186348 Q 126.8 258.5 127.8 259.6 Q 128.8 260.7 130.6 260.7 Q 131.9 260.7 132.9 260.2 Q 133.9 259.6 134.5 258.5 Q 135 257.3 135 255.57862034092403V246.17249803749965H140.56273884237388V265.1914554051565H135.30814284520548V259.9467614485481 L 136.3 261.5 Q 135.3 263.5 133.5 264.5 Q 131.6 265.5 129.4 265.5 Z"/><path class="lg-w1 lg-ch" d="M 153.5 265.5 Q 150.1 265.5 148.2 263.8 Q 146.4 262.1 146.4 258.65627341409527V241.95188353880704H151.87930352384137V258.56423118800757 Q 151.9 259.8 152.5 260.4 Q 153.1 261.1 154.2 261.1 Q 155.5 261.1 156.5 260.4 L 157.9 264.3 Q 157.1 264.9 155.9 265.2 Q 154.7 265.5 153.5 265.5 Z M 143.4 250.40602274309884V246.17249803749965H156.6070067312119V250.40602274309884 Z"/><path class="lg-w1 lg-ch" d="M 170.5 265.5 Q 167.2 265.5 164.8 264.2 Q 162.3 262.9 161 260.7 Q 159.7 258.5 159.7 255.7 Q 159.7 252.8 161 250.6 Q 162.3 248.4 164.6 247.2 Q 166.9 245.9 169.8 245.9 Q 172.6 245.9 174.8 247.1 Q 177.1 248.3 178.4 250.5 Q 179.7 252.7 179.7 255.8 Q 179.7 256.1 179.7 256.5 Q 179.6 256.9 179.6 257.2287624445403H164.14123333847897V254.01510576397163H176.68160439503998 L 174.6 255 Q 174.6 253.5 174 252.4 Q 173.4 251.3 172.3 250.7 Q 171.2 250 169.8 250 Q 168.4 250 167.3 250.7 Q 166.2 251.3 165.7 252.4 Q 165.1 253.5 165.1 255.04038848842606V255.90111493357415 Q 165.1 257.5 165.8 258.6 Q 166.4 259.8 167.7 260.4 Q 169 261.1 170.7 261.1 Q 172.2 261.1 173.3 260.6 Q 174.5 260.1 175.4 259.2 L 178.4 262.4 Q 177 263.9 175.1 264.7 Q 173.1 265.5 170.5 265.5 Z"/><path class="lg-w2 lg-ch" d="M 191.9 265.6 Q 188.9 265.6 186.2 264.8 Q 183.5 264 181.8 262.8 L 183.8 258.4 Q 185.3 259.6 187.5 260.3 Q 189.7 261 191.9 261 Q 193.6 261 194.7 260.7 Q 195.7 260.3 196.2 259.7 Q 196.7 259.1 196.7 258.4 Q 196.7 257.4 195.9 256.8 Q 195.1 256.2 193.9 255.8 Q 192.6 255.5 191 255.1 Q 189.5 254.8 188 254.3 Q 186.4 253.8 185.2 253 Q 183.9 252.3 183.1 251 Q 182.3 249.7 182.3 247.7 Q 182.3 245.6 183.5 243.9 Q 184.6 242.1 186.9 241.1 Q 189.2 240 192.8 240 Q 195.1 240 197.3 240.6 Q 199.6 241.1 201.3 242.2 L 199.6 246.5 Q 197.8 245.6 196.1 245.1 Q 194.3 244.6 192.7 244.6 Q 191 244.6 190 245 Q 188.9 245.4 188.5 246 Q 188 246.6 188 247.4 Q 188 248.4 188.8 249 Q 189.6 249.6 190.8 249.9 Q 192.1 250.3 193.6 250.6 Q 195.2 251 196.7 251.4 Q 198.3 251.9 199.5 252.7 Q 200.8 253.5 201.6 254.7 Q 202.4 256 202.4 257.9 Q 202.4 260 201.2 261.8 Q 200.1 263.5 197.8 264.6 Q 195.4 265.6 191.9 265.6 Z"/><path class="lg-w2 lg-ch" d="M 205.9 265.1914554051565V246.17249803749965H211.45296853885245V265.1914554051565 Z M 208.7 243.5 Q 207.2 243.5 206.2 242.6 Q 205.3 241.8 205.3 240.4 Q 205.3 239.1 206.2 238.2 Q 207.2 237.4 208.7 237.4 Q 210.2 237.4 211.2 238.2 Q 212.1 239 212.1 240.3 Q 212.1 241.7 211.2 242.6 Q 210.2 243.5 208.7 243.5 Z"/><path class="lg-w2 lg-ch" d="M 225.5 272.3 Q 222.8 272.3 220.3 271.7 Q 217.8 271 216.2 269.7 L 218.4 265.7 Q 219.6 266.7 221.4 267.3 Q 223.3 267.9 225.1 267.9 Q 228 267.9 229.4 266.6 Q 230.7 265.3 230.7 262.7111283669429V259.8688326959056 L 231 255.1 L 230.9 250.2589138286028V246.17249803749965H236.19686883027768V262.020464869942 Q 236.2 267.3 233.4 269.8 Q 230.7 272.3 225.5 272.3 Z M 224.7 264.3 Q 222 264.3 219.9 263.1 Q 217.7 262 216.4 259.9 Q 215.2 257.9 215.2 255.1 Q 215.2 252.3 216.4 250.2 Q 217.7 248.2 219.9 247 Q 222 245.9 224.7 245.9 Q 227.1 245.9 228.9 246.9 Q 230.7 247.8 231.8 249.9 Q 232.8 251.9 232.8 255.1 Q 232.8 258.2 231.8 260.3 Q 230.7 262.3 228.9 263.3 Q 227.1 264.3 224.7 264.3 Z M 225.8 259.8 Q 227.2 259.8 228.4 259.2 Q 229.5 258.6 230.1 257.5 Q 230.8 256.5 230.8 255.1 Q 230.8 253.7 230.1 252.6 Q 229.5 251.6 228.4 251 Q 227.2 250.4 225.8 250.4 Q 224.3 250.4 223.2 251 Q 222 251.6 221.4 252.6 Q 220.7 253.7 220.7 255.1 Q 220.7 256.5 221.4 257.5 Q 222 258.6 223.2 259.2 Q 224.3 259.8 225.8 259.8 Z"/><path class="lg-w2 lg-ch" d="M 241.3 265.1914554051565V238.95835948980542H246.84289982088265V251.44523500216457 L 245.6 249.9 Q 246.6 247.9 248.5 246.9 Q 250.4 245.9 252.9 245.9 Q 255.1 245.9 256.9 246.8 Q 258.7 247.7 259.7 249.5 Q 260.8 251.4 260.8 254.31015898183455V265.1914554051565H255.24609180023438V255.13432758373867 Q 255.2 252.8 254.2 251.7 Q 253.2 250.7 251.4 250.7 Q 250.1 250.7 249 251.2 Q 248 251.8 247.4 252.9 Q 246.8 254 246.8 255.7853331017321V265.1914554051565 Z"/><path class="lg-w2 lg-ch" d="M 273.5 265.5 Q 270.2 265.5 268.3 263.8 Q 266.4 262.1 266.4 258.65627341409527V241.95188353880704H271.94344601512466V258.56423118800757 Q 271.9 259.8 272.6 260.4 Q 273.2 261.1 274.3 261.1 Q 275.6 261.1 276.5 260.4 L 278 264.3 Q 277.2 264.9 276 265.2 Q 274.8 265.5 273.5 265.5 Z M 263.5 250.40602274309884V246.17249803749965H276.67114922249516V250.40602274309884 Z"/></g></svg><span class="intro-line"><i></i></span></div></div>
+  <a class="skip" href="#top">Skip to content</a>
+  <header class="nav" id="nav">
+    <a href="../../index.html" class="brand" aria-label="ComputeSight home"><svg class="lg lg-line" viewBox="0 0 1154.31 216.00" width="235" height="44" aria-hidden="true" focusable="false"><g class="lg-mark"><g class="lg-frame"><path class="lg-k lg-k1" d="M17 69V17H83"/><path class="lg-k lg-k2" d="M205 17H271V69"/><path class="lg-k lg-k3" d="M271 147V199H205"/><path class="lg-k lg-k4" d="M83 199H17V147"/></g><g class="lg-cs" transform="translate(61 58)"><path class="lg-c" pathLength="1" d="M66 32V10H10V90H66V68"/><path class="lg-s" pathLength="1" transform="translate(90 0)" d="M66 32V10H10V50H66V90H10V68"/><rect class="lg-scan" x="-8" y="-3" width="182" height="6"/></g></g><g class="lg-word"><path class="lg-w1" d="M 351.1 148.5 Q 342.1 148.5 334.5 145.6 Q 326.8 142.7 321.2 137.3 Q 315.6 131.9 312.5 124.7 Q 309.4 117.4 309.4 108.6 Q 309.4 99.9 312.5 92.6 Q 315.6 85.4 321.3 80 Q 326.9 74.6 334.6 71.7 Q 342.2 68.8 351.2 68.8 Q 361.2 68.8 369.3 72.3 Q 377.5 75.7 382.9 82.4 L 371.5 93 Q 367.5 88.5 362.7 86.2 Q 357.8 83.9 352 83.9 Q 346.6 83.9 342.1 85.7 Q 337.6 87.5 334.3 90.8 Q 331 94.1 329.2 98.6 Q 327.4 103.2 327.4 108.6 Q 327.4 114.1 329.2 118.7 Q 331 123.2 334.3 126.5 Q 337.6 129.8 342.1 131.6 Q 346.6 133.4 352 133.4 Q 357.8 133.4 362.7 131.1 Q 367.5 128.8 371.5 124.2 L 382.9 134.8 Q 377.5 141.5 369.3 145 Q 361.2 148.5 351.1 148.5 Z M 420.9 148 Q 411.4 148 404.1 144.1 Q 396.8 140.2 392.6 133.3 Q 388.4 126.4 388.4 117.5 Q 388.4 108.6 392.6 101.8 Q 396.8 94.9 404.1 91 Q 411.4 87.1 420.9 87.1 Q 430.3 87.1 437.7 91 Q 445 94.9 449.2 101.7 Q 453.4 108.6 453.4 117.5 Q 453.4 126.4 449.2 133.3 Q 445 140.2 437.7 144.1 Q 430.3 148 420.9 148 Z M 420.9 134 Q 425.2 134 428.6 132 Q 432 130.1 434 126.3 Q 436 122.6 436 117.5 Q 436 112.4 434 108.7 Q 432 105.1 428.6 103.1 Q 425.2 101.2 420.9 101.2 Q 416.6 101.2 413.2 103.1 Q 409.8 105.1 407.8 108.7 Q 405.7 112.4 405.7 117.5 Q 405.7 122.6 407.8 126.3 Q 409.8 130.1 413.2 132 Q 416.6 134 420.9 134 Z M 464.9 147.2V87.94654506188434H481.2657051275902V104.10974959520146 L 478.1 99.4 Q 481.2 93.4 486.9 90.2 Q 492.6 87.1 499.9 87.1 Q 508 87.1 514.1 91.2 Q 520.2 95.3 522.2 103.8 L 516.2 102.2 Q 519.2 95.3 525.7 91.2 Q 532.2 87.1 540.8 87.1 Q 547.8 87.1 553.3 89.9 Q 558.7 92.7 561.8 98.4 Q 564.9 104.2 564.9 113.29938206265501V147.2H547.7480663581777V115.86707471637453 Q 547.7 108.7 544.8 105.3 Q 541.8 101.9 536.5 101.9 Q 532.7 101.9 529.8 103.6 Q 526.8 105.3 525.1 108.7 Q 523.5 112.1 523.5 117.45843958295359V147.2H506.32155357357954V115.86707471637453 Q 506.3 108.7 503.4 105.3 Q 500.5 101.9 495.1 101.9 Q 491.3 101.9 488.3 103.6 Q 485.4 105.3 483.7 108.7 Q 482.1 112.1 482.1 117.45843958295359V147.2 Z M 615.4 148 Q 608 148 602.3 144.7 Q 596.7 141.4 593.5 134.7 Q 590.4 127.9 590.4 117.6 Q 590.4 107.1 593.4 100.4 Q 596.4 93.7 602 90.4 Q 607.7 87.1 615.4 87.1 Q 623.8 87.1 630.5 90.9 Q 637.1 94.6 641 101.5 Q 644.9 108.3 644.9 117.6 Q 644.9 126.9 641 133.7 Q 637.1 140.5 630.5 144.3 Q 623.8 148 615.4 148 Z M 580.4 168.56851514889868V87.94654506188434H596.8098927110682V100.08520606616844 L 596.5 117.7 L 597.6 135.23794904921647V168.56851514889868 Z M 612.4 134 Q 616.7 134 620.1 132 Q 623.5 130.1 625.5 126.4 Q 627.6 122.6 627.6 117.6 Q 627.6 112.4 625.5 108.8 Q 623.5 105.1 620.1 103.1 Q 616.7 101.2 612.4 101.2 Q 608.2 101.2 604.8 103.1 Q 601.4 105.1 599.3 108.8 Q 597.3 112.4 597.3 117.6 Q 597.3 122.6 599.3 126.4 Q 601.4 130.1 604.8 132 Q 608.2 134 612.4 134 Z M 681.4 148 Q 674 148 668.2 145.2 Q 662.5 142.4 659.3 136.5 Q 656 130.5 656 121.41032382816289V87.94654506188434H673.204467824513V118.84263117444337 Q 673.2 126.3 676.4 129.8 Q 679.5 133.2 685.2 133.2 Q 689.2 133.2 692.3 131.5 Q 695.4 129.8 697.2 126.2 Q 698.9 122.7 698.9 117.25126630786433V87.94654506188434H716.1274801011809V147.2H699.7568157625722V130.8601854131823 L 702.8 135.7 Q 699.8 141.8 694 144.9 Q 688.3 148 681.4 148 Z M 756.3 148 Q 745.8 148 740 142.7 Q 734.2 137.4 734.2 126.83967718449964V74.7972442787231H751.3841738539058V126.55292014569548 Q 751.4 130.3 753.3 132.4 Q 755.3 134.5 758.7 134.5 Q 762.8 134.5 765.7 132.3 L 770.3 144.4 Q 767.7 146.2 764 147.1 Q 760.3 148 756.3 148 Z M 725 101.13606752220662V87.94654506188434H766.1133066629998V101.13606752220662 Z M 809.4 148 Q 799.2 148 791.6 144.1 Q 784 140.2 779.8 133.2 Q 775.6 126.3 775.6 117.6 Q 775.6 108.7 779.7 101.8 Q 783.8 94.9 791 91 Q 798.2 87.1 807.2 87.1 Q 815.9 87.1 822.9 90.8 Q 829.9 94.5 833.9 101.4 Q 838 108.2 838 117.8 Q 838 118.8 837.9 120.1 Q 837.9 121.3 837.8 122.39227477052533H789.5861473733132V112.38014541834156H828.6556030192266 L 822 115.4 Q 822.1 110.8 820.2 107.3 Q 818.3 103.9 815 102 Q 811.7 100 807.3 100 Q 802.9 100 799.5 102 Q 796.2 103.9 794.3 107.4 Q 792.5 110.9 792.5 115.57440799214599V118.25599640131709 Q 792.5 123.1 794.6 126.8 Q 796.7 130.4 800.7 132.4 Q 804.6 134.4 809.9 134.4 Q 814.6 134.4 818.2 132.9 Q 821.7 131.5 824.8 128.6 L 833.9 138.5 Q 829.8 143.1 823.6 145.6 Q 817.5 148 809.4 148 Z"/><path class="lg-w2" d="M 876.1 148.5 Q 866.8 148.5 858.3 146 Q 849.8 143.6 844.7 139.6 L 850.7 126.1 Q 855.6 129.7 862.4 131.9 Q 869.2 134.2 876.1 134.2 Q 881.5 134.2 884.7 133.1 Q 888 132.1 889.5 130.2 Q 891 128.3 891 125.9 Q 891 122.9 888.6 121 Q 886.1 119.2 882.2 118 Q 878.2 116.9 873.4 115.8 Q 868.6 114.8 863.8 113.3 Q 859 111.8 855.1 109.3 Q 851.1 106.9 848.6 102.9 Q 846.2 98.9 846.2 92.7 Q 846.2 86.2 849.8 80.7 Q 853.3 75.3 860.5 72.1 Q 867.8 68.8 878.7 68.8 Q 885.9 68.8 893 70.5 Q 900.1 72.2 905.5 75.6 L 899.9 89.1 Q 894.6 86 889.1 84.6 Q 883.7 83.1 878.6 83.1 Q 873.4 83.1 870.1 84.3 Q 866.8 85.5 865.4 87.5 Q 863.9 89.4 863.9 91.9 Q 863.9 94.9 866.3 96.7 Q 868.8 98.6 872.7 99.7 Q 876.7 100.8 881.5 101.8 Q 886.3 102.9 891.1 104.3 Q 895.9 105.8 899.8 108.2 Q 903.8 110.6 906.3 114.6 Q 908.7 118.6 908.7 124.6 Q 908.7 131.1 905.1 136.5 Q 901.5 141.9 894.3 145.2 Q 887.1 148.5 876.1 148.5 Z M 919.8 147.2V87.94654506188434H936.9855928606224V147.2 Z M 928.4 79.7 Q 923.6 79.7 920.6 76.9 Q 917.7 74.2 917.7 70.1 Q 917.7 66 920.6 63.3 Q 923.6 60.5 928.4 60.5 Q 933.2 60.5 936.1 63.1 Q 939.1 65.7 939.1 69.8 Q 939.1 74.1 936.2 76.9 Q 933.2 79.7 928.4 79.7 Z M 980.8 169.4 Q 972.4 169.4 964.6 167.4 Q 956.9 165.3 951.7 161.3 L 958.5 148.9 Q 962.3 152 968.1 153.9 Q 973.8 155.7 979.5 155.7 Q 988.6 155.7 992.8 151.6 Q 996.9 147.5 996.9 139.47255503287954V130.61739882168717 L 998 115.7 L 997.7 100.67775052471907V87.94654506188434H1014.0750753474231V137.32079678421013 Q 1014.1 153.8 1005.4 161.6 Q 996.8 169.4 980.8 169.4 Z M 978.1 144.4 Q 969.9 144.4 963.2 140.8 Q 956.5 137.2 952.5 130.8 Q 948.6 124.3 948.6 115.7 Q 948.6 107 952.5 100.6 Q 956.5 94.2 963.2 90.6 Q 969.9 87.1 978.1 87.1 Q 985.7 87.1 991.4 90.1 Q 997 93.1 1000.3 99.5 Q 1003.5 105.8 1003.5 115.7 Q 1003.5 125.5 1000.3 131.9 Q 997 138.2 991.4 141.3 Q 985.7 144.4 978.1 144.4 Z M 981.6 130.3 Q 986.1 130.3 989.6 128.4 Q 993.1 126.6 995.1 123.3 Q 997.1 120 997.1 115.7 Q 997.1 111.3 995.1 108 Q 993.1 104.8 989.6 103 Q 986.1 101.2 981.6 101.2 Q 977.1 101.2 973.5 103 Q 970 104.8 968 108 Q 965.9 111.3 965.9 115.7 Q 965.9 120 968 123.3 Q 970 126.6 973.5 128.4 Q 977.1 130.3 981.6 130.3 Z M 1030.1 147.2V65.47093690472764H1047.2427251495276V104.37372748291531 L 1043.4 99.4 Q 1046.5 93.4 1052.5 90.3 Q 1058.4 87.1 1066 87.1 Q 1073.1 87.1 1078.6 89.9 Q 1084.2 92.7 1087.4 98.4 Q 1090.6 104.2 1090.6 113.29938206265501V147.2H1073.4228225996433V115.86707471637453 Q 1073.4 108.7 1070.3 105.3 Q 1067.1 101.9 1061.5 101.9 Q 1057.3 101.9 1054.1 103.6 Q 1050.8 105.4 1049 108.9 Q 1047.2 112.4 1047.2 117.89527875402V147.2 Z M 1130.4 148 Q 1119.9 148 1114.1 142.7 Q 1108.3 137.4 1108.3 126.83967718449964V74.7972442787231H1125.4433359449365V126.55292014569548 Q 1125.4 130.3 1127.4 132.4 Q 1129.3 134.5 1132.7 134.5 Q 1136.9 134.5 1139.8 132.3 L 1144.3 144.4 Q 1141.7 146.2 1138 147.1 Q 1134.3 148 1130.4 148 Z M 1099.1 101.13606752220662V87.94654506188434H1140.1724687540304V101.13606752220662 Z"/></g></svg></a>
+    <nav class="nav-links" id="navLinks" aria-label="Main">
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-product">Product <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" id="dd-product">
+          <a href="../../platform/index.html"><span class="dd-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8V4h4M16 4h4v4M20 16v4h-4M8 20H4v-4"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>ComputeSight Studio</b><small>The platform: apps, dashboards &amp; alerts</small></span></a>
+          <a href="../../solutions/loss-prevention/index.html"><span class="dd-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6l8-4z"/><path d="M9 12l2 2 4-4"/></svg></span><span><b>Loss Prevention</b><small>Self-checkout, POS &amp; theft detection</small></span></a>
+          <a href="../../solutions/sports-analytics/index.html"><span class="dd-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7l4 3-1.5 5h-5L8 10z"/></svg></span><span><b>Sports Analytics</b><small>Player &amp; ball tracking from video</small></span></a>
+          <a href="../../solutions/quality-inspection/index.html"><span class="dd-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 20h18M5 20V9l5 3V9l5 3V5h4v15"/></svg></span><span><b>Quality Inspection</b><small>Automated visual defect detection</small></span></a>
+          <a href="../../index.html#developers"><span class="dd-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M14 4l-4 16"/></svg></span><span><b>Studio API</b><small>REST, webhooks, Python &amp; JS SDKs</small></span></a>
+          <a class="dd-foot" href="https://app.computesight.com/signup">Start your free trial <span>→</span></a>
+        </div>
+      </div>
+      <div class="dd">
+        <button class="dd-btn" type="button" aria-expanded="false" aria-controls="dd-services">Services <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="dd-menu" id="dd-services">
+          <a href="../../services/index.html"><span class="dd-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.8-3.6 3.4-5.5 6.5-5.5s5.7 1.9 6.5 5.5"/><path d="M16 4.5a3.5 3.5 0 010 7M18.5 14.8c1.7.8 2.7 2.5 3 5.2"/></svg></span><span><b>ComputeSight Services</b><small>Our team builds and runs it with you</small></span></a>
+          <a href="../../solutions/custom-ai/index.html"><span class="dd-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><path d="M14 17.5h7M17.5 14v7"/></svg></span><span><b>Custom AI Solutions</b><small>Bespoke models &amp; vision-language agents</small></span></a>
+          <a href="../../solutions/computer-vision/index.html"><span class="dd-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg></span><span><b>Computer Vision Development</b><small>Detection, tracking, OCR &amp; pose</small></span></a>
+          <a class="dd-foot" href="../../contact/index.html">Talk to our team <span>→</span></a>
+        </div>
+      </div>
+      <a href="../../index.html#industries">Industries</a>
+      <a href="../../pricing/index.html">Pricing</a>
+      <a href="../../blog/index.html" class="current" aria-current="page">Blog</a>
+      <a href="../../about/index.html">About</a>
+      <a href="https://app.computesight.com/login" class="nav-login">Log in</a>
+      <a href="https://app.computesight.com/signup" class="btn btn-sm">Start free trial</a>
+    </nav>
+    <button class="nav-toggle" id="navToggle" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
+
+  <main id="top">
+    <div class="progress" aria-hidden="true"></div>
+    <article>
+      <header class="page-head">
+        <div class="container">
+          <nav aria-label="Breadcrumb"><ol class="crumbs"><li><a href="../../index.html">Home</a></li><li><a href="../index.html">Blog</a></li><li><span aria-current="page">AI Trends</span></li></ol></nav>
+          <p class="eyebrow">AI Trends</p>
+          <h1>Vision-Language Models for Video: What VLMs Can (and Can&#x27;t) Do Yet</h1>
+          <p class="lead">How vision-language models are changing computer vision: where VLMs shine, their limitations, and the detector + VLM cascade used in production video analytics.</p>
+          <div class="post-meta">
+            <span>By the ComputeSight team</span>
+            <span><time datetime="2026-11-18">18 November 2026</time></span>
+            <span>5 min read</span>
+          </div>
+        </div>
+      </header>
+      <div class="container">
+        <div class="cover" style="--accent-c:#9aabff" aria-hidden="true"><span class="cb" style="left:46.0%;top:45.3%;width:11.6%;height:28.5%"><b>“hi-vis jacket?”</b></span><span class="cb" style="left:60.2%;top:39.5%;width:13.5%;height:39.7%"><b>yes · 0.91</b></span><span class="cb" style="left:79.9%;top:30.1%;width:10.1%;height:41.3%"><b>scaffold</b></span><span class="cover-label">AI Trends</span></div>
+        <div class="post-layout">
+          <nav class="toc" aria-label="Table of contents">
+            <p>On this page</p>
+            <ol>
+              <li><a href="#what-is-a-vlm">What is a vision-language model?</a></li>
+              <li><a href="#vs-traditional-cv">How VLMs differ from traditional computer vision</a></li>
+              <li><a href="#strengths">Where VLMs shine in video analytics</a></li>
+              <li><a href="#limitations">Current limitations to plan around</a></li>
+              <li><a href="#cascade">The cascade architecture: fast detectors + smart VLMs</a></li>
+              <li><a href="#edge-vlms">Can VLMs run on the edge?</a></li>
+              <li><a href="#evaluating">How to evaluate a VLM for your use case</a></li>
+              <li><a href="#whats-next">What's next</a></li>
+            </ol>
+          </nav>
+          <div class="prose">
+<div class="takeaways">
+  <h2>Key takeaways</h2>
+  <ul>
+    <li>Vision-language models (VLMs) understand images and video together with text, so you can ask open questions about footage instead of training a detector for every object.</li>
+    <li>They excel at flexible tasks: search, summaries, verifying alerts and rare "long-tail" events.</li>
+    <li>They're still slower and costlier than specialised detectors, and they can hallucinate, especially when counting, measuring or reasoning over long videos.</li>
+    <li>The winning pattern is a cascade: fast detectors watch everything, and VLMs examine the moments that matter.</li>
+  </ul>
+</div>
+
+<p>Few AI trends have changed computer vision as much as <strong>vision-language models</strong>. A few years ago, recognising a new object meant collecting and labelling thousands of images and training a dedicated model. Today you can show a VLM a frame and ask, "Is anyone on this scaffold not wearing a harness?" and often get a sensible answer straight away.</p>
+
+<p>That's a huge shift, but it's not magic. This guide explains what VLMs can and can't do for video analytics today, and how to use them in production systems that need to be reliable.</p>
+
+<h2 id="what-is-a-vlm">What is a vision-language model?</h2>
+
+<p>A VLM is a neural network trained on very large collections of images (and increasingly video) paired with text. It learns a shared representation of visual content and language, which lets it:</p>
+<ul>
+  <li><strong>Describe</strong> an image or clip in natural language.</li>
+  <li><strong>Answer questions</strong> about what it sees (visual question answering).</li>
+  <li><strong>Find</strong> images or moments that match a text description.</li>
+  <li><strong>Ground</strong> phrases to regions: "the person holding the red bag".</li>
+  <li><strong>Follow instructions</strong>, such as "Count the pallets and report any that are damaged."</li>
+</ul>
+
+<p>Some VLMs are general-purpose multimodal assistants. Others are smaller, specialised models designed for embedding and retrieval, or for open-vocabulary detection, where you supply the class names as text at run time.</p>
+
+<h2 id="vs-traditional-cv">How VLMs differ from traditional computer vision</h2>
+
+<div class="table-wrap">
+<table>
+  <thead><tr><th></th><th>Specialised detectors</th><th>Vision-language models</th></tr></thead>
+  <tbody>
+    <tr><td>Setup for a new task</td><td>Collect and label data, then train</td><td>Write a prompt; optionally fine-tune</td></tr>
+    <tr><td>Speed</td><td>Very fast; many streams per GPU</td><td>Slower; heavier compute per frame</td></tr>
+    <tr><td>Cost per frame</td><td>Very low</td><td>Significantly higher</td></tr>
+    <tr><td>Precision on known classes</td><td>Excellent and predictable</td><td>Good, but less consistent</td></tr>
+    <tr><td>Flexibility</td><td>Fixed set of classes</td><td>Open-ended questions and descriptions</td></tr>
+    <tr><td>Explanations</td><td>Boxes and scores</td><td>Natural-language reasoning</td></tr>
+  </tbody>
+</table>
+</div>
+
+<h2 id="strengths">Where VLMs shine in video analytics</h2>
+
+<h3>Natural-language search</h3>
+<p>Embedding video frames and searching them with text turns hours of investigation into minutes: "forklift carrying a blue drum near the exit." This is now one of the most popular features in <a href="../ai-video-analytics-guide/index.html">AI video analytics platforms</a>.</p>
+
+<h3>Long-tail and rare events</h3>
+<p>Some events are too rare to collect enough training data for, such as a spill of a specific chemical, an unusual safety violation or a new theft method. A VLM can often recognise them from a description alone.</p>
+
+<h3>Alert verification</h3>
+<p>A fast detector raises a possible event, and a VLM reviews the clip and confirms, rejects or explains it. This can sharply cut the false alarms that cause operator fatigue.</p>
+
+<h3>Summaries and reports</h3>
+<p>"Summarise what happened at gate 3 between 2 and 3 am" or "Write an incident report for this clip" saves security and operations teams real time.</p>
+
+<h3>Rapid prototyping</h3>
+<p>VLMs let you test whether a camera <em>can</em> see what you need before you invest in a custom model. That makes them ideal for discovery and proofs of concept in <a href="../custom-computer-vision-solutions-guide/index.html">custom computer vision projects</a>.</p>
+
+<h2 id="limitations">Current limitations to plan around</h2>
+
+<ul>
+  <li><strong>Hallucination:</strong> VLMs can confidently describe things that aren't there. Never let one make a consequential decision without verification.</li>
+  <li><strong>Counting and measuring:</strong> exact counts of many small objects, precise distances and fine localisation remain weak spots compared with dedicated models.</li>
+  <li><strong>Temporal reasoning:</strong> understanding long videos and subtle sequences of events (for example, an item moved from basket to bag without being scanned) is improving but not yet reliable at scale.</li>
+  <li><strong>Latency and cost:</strong> running a large VLM on every frame of every camera is impractical. Even sampling one frame per second across hundreds of cameras adds up quickly.</li>
+  <li><strong>Consistency:</strong> small changes in wording or image quality can change answers, which makes careful prompt design and evaluation essential.</li>
+</ul>
+
+<h2 id="cascade">The cascade architecture: fast detectors + smart VLMs</h2>
+
+<p>In production, the most robust design combines both approaches:</p>
+
+<ol>
+  <li><strong>Always-on layer:</strong> lightweight detectors and trackers run on every stream at the edge, cheaply and in real time.</li>
+  <li><strong>Trigger:</strong> rules or anomaly scores select the small fraction of moments that matter.</li>
+  <li><strong>Reasoning layer:</strong> a VLM examines those clips to verify the event, add context and write a description.</li>
+  <li><strong>Human in the loop:</strong> operators see the clip, the explanation and the confidence, and their decisions feed back into training.</li>
+</ol>
+
+<blockquote><p>Use specialised models for <em>seeing</em> at scale, and VLMs for <em>understanding</em> the moments that matter.</p></blockquote>
+
+<h2 id="edge-vlms">Can VLMs run on the edge?</h2>
+
+<p>Increasingly, yes. Compact VLMs with a few billion parameters or fewer, combined with quantisation (INT8 or 4-bit) and modern edge GPUs, can now run on-site for triggered clips. That keeps sensitive video on premises and reduces cloud costs, while bigger models in the cloud handle complex reasoning and reporting.</p>
+
+<h2 id="evaluating">How to evaluate a VLM for your use case</h2>
+
+<ol>
+  <li><strong>Build a test set from your own footage</strong>, including hard negatives that look similar but aren't the event.</li>
+  <li><strong>Measure precision, recall and hallucination rate</strong>, not just whether the demo looks impressive.</li>
+  <li><strong>Test prompt robustness:</strong> rephrase questions and check that the answers stay consistent.</li>
+  <li><strong>Measure latency and cost</strong> at your real volume, not a single clip.</li>
+  <li><strong>Check where your data goes</strong> and whether a hosted model provider may retain it.</li>
+</ol>
+
+<h2 id="whats-next">What's next</h2>
+
+<p>Expect VLMs to get faster, better at reasoning across time and more tightly linked to AI agents that can take action, such as pulling footage from neighbouring cameras, checking access logs or opening a ticket. The direction is clear: video systems that you can talk to, and that can explain themselves.</p>
+
+<p>Want to see how a cascade of detectors and VLMs would work on your cameras? <a href="../../index.html#contact">Talk to the ComputeSight team</a>.</p>
+
+            <aside class="post-cta">
+              <h2>See it on your own footage</h2>
+              <p>Start a free trial of ComputeSight Studio and connect a camera or upload a clip. Prefer a guided tour? Book a demo with our team.</p>
+              <div class="post-cta-actions">
+                <a class="btn" href="https://app.computesight.com/signup">Start free trial <span aria-hidden="true">→</span></a>
+                <a class="btn btn-outline-white" href="../../contact/index.html">Book a demo</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </article>
+
+    <section class="related" aria-labelledby="related-title">
+      <div class="container">
+        <h2 id="related-title">Keep reading</h2>
+        <div class="post-grid">
+          <a class="post-card" href="../ai-video-analytics-guide/index.html" data-cat="Computer Vision">
+            <div class="cover" style="--accent-c:#9aabff" aria-hidden="true"><span class="cb" style="left:48.0%;top:38.4%;width:11.9%;height:40.7%"><b>person 0.97</b></span><span class="cb" style="left:61.9%;top:25.5%;width:12.6%;height:27.1%"><b>vehicle 0.94</b></span><span class="cb" style="left:78.0%;top:43.3%;width:10.7%;height:38.2%"><b>event ↑</b></span><span class="cover-label">Computer Vision</span></div>
+            <div class="post-card-body">
+              <span class="cat">Computer Vision</span>
+              <h3>AI Video Analytics in 2026: What It Is, How It Works and Where It Pays Off</h3>
+              <p>What AI video analytics is, how it works, the highest-ROI use cases by industry, natural-language video search, and how to choose a platform in 2026.</p>
+              <span class="meta">18 November 2026 · 5 min read</span>
+            </div>
+          </a>
+          <a class="post-card" href="../semi-automated-offside-technology-explained/index.html" data-cat="Sports Analytics">
+            <div class="cover" style="--accent-c:#9aabff" aria-hidden="true"><span class="cb" style="left:47.4%;top:23.4%;width:10.6%;height:31.6%"><b>#9 offside</b></span><span class="cb" style="left:60.1%;top:33.6%;width:10.1%;height:29.8%"><b>kick 0.99</b></span><span class="cb" style="left:76.2%;top:28.3%;width:10.3%;height:31.6%"><b>#4 last def.</b></span><span class="cover-label">Sports Analytics</span></div>
+            <div class="post-card-body">
+              <span class="cat">Sports Analytics</span>
+              <h3>Semi-Automated Offside Technology Explained: How Computer Vision Makes the Call</h3>
+              <p>How semi-automated offside technology works: tracking cameras, 3D limb tracking, kick-point detection and VAR validation, and what clubs can learn from it.</p>
+              <span class="meta">18 November 2026 · 5 min read</span>
+            </div>
+          </a>
+          <a class="post-card" href="../eu-ai-act-computer-vision-compliance/index.html" data-cat="Compliance">
+            <div class="cover" style="--accent-c:#9aabff" aria-hidden="true"><span class="cb" style="left:44.1%;top:32.4%;width:11.7%;height:31.2%"><b>risk: minimal</b></span><span class="cb" style="left:62.3%;top:47.2%;width:11.6%;height:27.6%"><b>masked ✓</b></span><span class="cb" style="left:76.7%;top:39.6%;width:13.7%;height:26.2%"><b>audit log</b></span><span class="cover-label">Compliance</span></div>
+            <div class="post-card-body">
+              <span class="cat">Compliance</span>
+              <h3>The EU AI Act and Computer Vision: What Businesses Using Cameras Need to Know</h3>
+              <p>How the EU AI Act applies to computer vision and video analytics: timeline, prohibited practices, high-risk uses, GDPR overlap and practical compliance steps.</p>
+              <span class="meta">18 November 2026 · 4 min read</span>
+            </div>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-top">
+        <div class="footer-about">
+          <a href="../../index.html" class="brand" aria-label="ComputeSight home"><svg class="lg lg-line" viewBox="0 0 1154.31 216.00" width="235" height="44" aria-hidden="true" focusable="false"><g class="lg-mark"><g class="lg-frame"><path class="lg-k lg-k1" d="M17 69V17H83"/><path class="lg-k lg-k2" d="M205 17H271V69"/><path class="lg-k lg-k3" d="M271 147V199H205"/><path class="lg-k lg-k4" d="M83 199H17V147"/></g><g class="lg-cs" transform="translate(61 58)"><path class="lg-c" pathLength="1" d="M66 32V10H10V90H66V68"/><path class="lg-s" pathLength="1" transform="translate(90 0)" d="M66 32V10H10V50H66V90H10V68"/><rect class="lg-scan" x="-8" y="-3" width="182" height="6"/></g></g><g class="lg-word"><path class="lg-w1" d="M 351.1 148.5 Q 342.1 148.5 334.5 145.6 Q 326.8 142.7 321.2 137.3 Q 315.6 131.9 312.5 124.7 Q 309.4 117.4 309.4 108.6 Q 309.4 99.9 312.5 92.6 Q 315.6 85.4 321.3 80 Q 326.9 74.6 334.6 71.7 Q 342.2 68.8 351.2 68.8 Q 361.2 68.8 369.3 72.3 Q 377.5 75.7 382.9 82.4 L 371.5 93 Q 367.5 88.5 362.7 86.2 Q 357.8 83.9 352 83.9 Q 346.6 83.9 342.1 85.7 Q 337.6 87.5 334.3 90.8 Q 331 94.1 329.2 98.6 Q 327.4 103.2 327.4 108.6 Q 327.4 114.1 329.2 118.7 Q 331 123.2 334.3 126.5 Q 337.6 129.8 342.1 131.6 Q 346.6 133.4 352 133.4 Q 357.8 133.4 362.7 131.1 Q 367.5 128.8 371.5 124.2 L 382.9 134.8 Q 377.5 141.5 369.3 145 Q 361.2 148.5 351.1 148.5 Z M 420.9 148 Q 411.4 148 404.1 144.1 Q 396.8 140.2 392.6 133.3 Q 388.4 126.4 388.4 117.5 Q 388.4 108.6 392.6 101.8 Q 396.8 94.9 404.1 91 Q 411.4 87.1 420.9 87.1 Q 430.3 87.1 437.7 91 Q 445 94.9 449.2 101.7 Q 453.4 108.6 453.4 117.5 Q 453.4 126.4 449.2 133.3 Q 445 140.2 437.7 144.1 Q 430.3 148 420.9 148 Z M 420.9 134 Q 425.2 134 428.6 132 Q 432 130.1 434 126.3 Q 436 122.6 436 117.5 Q 436 112.4 434 108.7 Q 432 105.1 428.6 103.1 Q 425.2 101.2 420.9 101.2 Q 416.6 101.2 413.2 103.1 Q 409.8 105.1 407.8 108.7 Q 405.7 112.4 405.7 117.5 Q 405.7 122.6 407.8 126.3 Q 409.8 130.1 413.2 132 Q 416.6 134 420.9 134 Z M 464.9 147.2V87.94654506188434H481.2657051275902V104.10974959520146 L 478.1 99.4 Q 481.2 93.4 486.9 90.2 Q 492.6 87.1 499.9 87.1 Q 508 87.1 514.1 91.2 Q 520.2 95.3 522.2 103.8 L 516.2 102.2 Q 519.2 95.3 525.7 91.2 Q 532.2 87.1 540.8 87.1 Q 547.8 87.1 553.3 89.9 Q 558.7 92.7 561.8 98.4 Q 564.9 104.2 564.9 113.29938206265501V147.2H547.7480663581777V115.86707471637453 Q 547.7 108.7 544.8 105.3 Q 541.8 101.9 536.5 101.9 Q 532.7 101.9 529.8 103.6 Q 526.8 105.3 525.1 108.7 Q 523.5 112.1 523.5 117.45843958295359V147.2H506.32155357357954V115.86707471637453 Q 506.3 108.7 503.4 105.3 Q 500.5 101.9 495.1 101.9 Q 491.3 101.9 488.3 103.6 Q 485.4 105.3 483.7 108.7 Q 482.1 112.1 482.1 117.45843958295359V147.2 Z M 615.4 148 Q 608 148 602.3 144.7 Q 596.7 141.4 593.5 134.7 Q 590.4 127.9 590.4 117.6 Q 590.4 107.1 593.4 100.4 Q 596.4 93.7 602 90.4 Q 607.7 87.1 615.4 87.1 Q 623.8 87.1 630.5 90.9 Q 637.1 94.6 641 101.5 Q 644.9 108.3 644.9 117.6 Q 644.9 126.9 641 133.7 Q 637.1 140.5 630.5 144.3 Q 623.8 148 615.4 148 Z M 580.4 168.56851514889868V87.94654506188434H596.8098927110682V100.08520606616844 L 596.5 117.7 L 597.6 135.23794904921647V168.56851514889868 Z M 612.4 134 Q 616.7 134 620.1 132 Q 623.5 130.1 625.5 126.4 Q 627.6 122.6 627.6 117.6 Q 627.6 112.4 625.5 108.8 Q 623.5 105.1 620.1 103.1 Q 616.7 101.2 612.4 101.2 Q 608.2 101.2 604.8 103.1 Q 601.4 105.1 599.3 108.8 Q 597.3 112.4 597.3 117.6 Q 597.3 122.6 599.3 126.4 Q 601.4 130.1 604.8 132 Q 608.2 134 612.4 134 Z M 681.4 148 Q 674 148 668.2 145.2 Q 662.5 142.4 659.3 136.5 Q 656 130.5 656 121.41032382816289V87.94654506188434H673.204467824513V118.84263117444337 Q 673.2 126.3 676.4 129.8 Q 679.5 133.2 685.2 133.2 Q 689.2 133.2 692.3 131.5 Q 695.4 129.8 697.2 126.2 Q 698.9 122.7 698.9 117.25126630786433V87.94654506188434H716.1274801011809V147.2H699.7568157625722V130.8601854131823 L 702.8 135.7 Q 699.8 141.8 694 144.9 Q 688.3 148 681.4 148 Z M 756.3 148 Q 745.8 148 740 142.7 Q 734.2 137.4 734.2 126.83967718449964V74.7972442787231H751.3841738539058V126.55292014569548 Q 751.4 130.3 753.3 132.4 Q 755.3 134.5 758.7 134.5 Q 762.8 134.5 765.7 132.3 L 770.3 144.4 Q 767.7 146.2 764 147.1 Q 760.3 148 756.3 148 Z M 725 101.13606752220662V87.94654506188434H766.1133066629998V101.13606752220662 Z M 809.4 148 Q 799.2 148 791.6 144.1 Q 784 140.2 779.8 133.2 Q 775.6 126.3 775.6 117.6 Q 775.6 108.7 779.7 101.8 Q 783.8 94.9 791 91 Q 798.2 87.1 807.2 87.1 Q 815.9 87.1 822.9 90.8 Q 829.9 94.5 833.9 101.4 Q 838 108.2 838 117.8 Q 838 118.8 837.9 120.1 Q 837.9 121.3 837.8 122.39227477052533H789.5861473733132V112.38014541834156H828.6556030192266 L 822 115.4 Q 822.1 110.8 820.2 107.3 Q 818.3 103.9 815 102 Q 811.7 100 807.3 100 Q 802.9 100 799.5 102 Q 796.2 103.9 794.3 107.4 Q 792.5 110.9 792.5 115.57440799214599V118.25599640131709 Q 792.5 123.1 794.6 126.8 Q 796.7 130.4 800.7 132.4 Q 804.6 134.4 809.9 134.4 Q 814.6 134.4 818.2 132.9 Q 821.7 131.5 824.8 128.6 L 833.9 138.5 Q 829.8 143.1 823.6 145.6 Q 817.5 148 809.4 148 Z"/><path class="lg-w2" d="M 876.1 148.5 Q 866.8 148.5 858.3 146 Q 849.8 143.6 844.7 139.6 L 850.7 126.1 Q 855.6 129.7 862.4 131.9 Q 869.2 134.2 876.1 134.2 Q 881.5 134.2 884.7 133.1 Q 888 132.1 889.5 130.2 Q 891 128.3 891 125.9 Q 891 122.9 888.6 121 Q 886.1 119.2 882.2 118 Q 878.2 116.9 873.4 115.8 Q 868.6 114.8 863.8 113.3 Q 859 111.8 855.1 109.3 Q 851.1 106.9 848.6 102.9 Q 846.2 98.9 846.2 92.7 Q 846.2 86.2 849.8 80.7 Q 853.3 75.3 860.5 72.1 Q 867.8 68.8 878.7 68.8 Q 885.9 68.8 893 70.5 Q 900.1 72.2 905.5 75.6 L 899.9 89.1 Q 894.6 86 889.1 84.6 Q 883.7 83.1 878.6 83.1 Q 873.4 83.1 870.1 84.3 Q 866.8 85.5 865.4 87.5 Q 863.9 89.4 863.9 91.9 Q 863.9 94.9 866.3 96.7 Q 868.8 98.6 872.7 99.7 Q 876.7 100.8 881.5 101.8 Q 886.3 102.9 891.1 104.3 Q 895.9 105.8 899.8 108.2 Q 903.8 110.6 906.3 114.6 Q 908.7 118.6 908.7 124.6 Q 908.7 131.1 905.1 136.5 Q 901.5 141.9 894.3 145.2 Q 887.1 148.5 876.1 148.5 Z M 919.8 147.2V87.94654506188434H936.9855928606224V147.2 Z M 928.4 79.7 Q 923.6 79.7 920.6 76.9 Q 917.7 74.2 917.7 70.1 Q 917.7 66 920.6 63.3 Q 923.6 60.5 928.4 60.5 Q 933.2 60.5 936.1 63.1 Q 939.1 65.7 939.1 69.8 Q 939.1 74.1 936.2 76.9 Q 933.2 79.7 928.4 79.7 Z M 980.8 169.4 Q 972.4 169.4 964.6 167.4 Q 956.9 165.3 951.7 161.3 L 958.5 148.9 Q 962.3 152 968.1 153.9 Q 973.8 155.7 979.5 155.7 Q 988.6 155.7 992.8 151.6 Q 996.9 147.5 996.9 139.47255503287954V130.61739882168717 L 998 115.7 L 997.7 100.67775052471907V87.94654506188434H1014.0750753474231V137.32079678421013 Q 1014.1 153.8 1005.4 161.6 Q 996.8 169.4 980.8 169.4 Z M 978.1 144.4 Q 969.9 144.4 963.2 140.8 Q 956.5 137.2 952.5 130.8 Q 948.6 124.3 948.6 115.7 Q 948.6 107 952.5 100.6 Q 956.5 94.2 963.2 90.6 Q 969.9 87.1 978.1 87.1 Q 985.7 87.1 991.4 90.1 Q 997 93.1 1000.3 99.5 Q 1003.5 105.8 1003.5 115.7 Q 1003.5 125.5 1000.3 131.9 Q 997 138.2 991.4 141.3 Q 985.7 144.4 978.1 144.4 Z M 981.6 130.3 Q 986.1 130.3 989.6 128.4 Q 993.1 126.6 995.1 123.3 Q 997.1 120 997.1 115.7 Q 997.1 111.3 995.1 108 Q 993.1 104.8 989.6 103 Q 986.1 101.2 981.6 101.2 Q 977.1 101.2 973.5 103 Q 970 104.8 968 108 Q 965.9 111.3 965.9 115.7 Q 965.9 120 968 123.3 Q 970 126.6 973.5 128.4 Q 977.1 130.3 981.6 130.3 Z M 1030.1 147.2V65.47093690472764H1047.2427251495276V104.37372748291531 L 1043.4 99.4 Q 1046.5 93.4 1052.5 90.3 Q 1058.4 87.1 1066 87.1 Q 1073.1 87.1 1078.6 89.9 Q 1084.2 92.7 1087.4 98.4 Q 1090.6 104.2 1090.6 113.29938206265501V147.2H1073.4228225996433V115.86707471637453 Q 1073.4 108.7 1070.3 105.3 Q 1067.1 101.9 1061.5 101.9 Q 1057.3 101.9 1054.1 103.6 Q 1050.8 105.4 1049 108.9 Q 1047.2 112.4 1047.2 117.89527875402V147.2 Z M 1130.4 148 Q 1119.9 148 1114.1 142.7 Q 1108.3 137.4 1108.3 126.83967718449964V74.7972442787231H1125.4433359449365V126.55292014569548 Q 1125.4 130.3 1127.4 132.4 Q 1129.3 134.5 1132.7 134.5 Q 1136.9 134.5 1139.8 132.3 L 1144.3 144.4 Q 1141.7 146.2 1138 147.1 Q 1134.3 148 1130.4 148 Z M 1099.1 101.13606752220662V87.94654506188434H1140.1724687540304V101.13606752220662 Z"/></g></svg></a>
+          <p>ComputeSight Studio and the team behind it: computer vision software and custom AI that turn cameras into real-time decisions.</p>
+          <form class="newsletter" novalidate>
+            <label for="nl-email">Get our monthly vision AI briefing</label>
+            <div class="newsletter-row">
+              <input id="nl-email" name="email" type="email" placeholder="you@company.com" autocomplete="email" required />
+              <button class="btn" type="submit">Subscribe</button>
+            </div>
+            <p class="newsletter-status" role="status"></p>
+          </form>
+        </div>
+        <nav class="footer-col" aria-label="Product">
+          <h4>Product</h4>
+          <a href="../../platform/index.html">ComputeSight Studio</a>
+          <a href="../../solutions/loss-prevention/index.html">Loss Prevention</a>
+          <a href="../../solutions/sports-analytics/index.html">Sports Analytics</a>
+          <a href="../../solutions/quality-inspection/index.html">Quality Inspection</a>
+          <a href="../../index.html#developers">Studio API</a>
+          <a href="https://app.computesight.com/signup">Start free trial</a>
+        </nav>
+        <nav class="footer-col" aria-label="Services">
+          <h4>Services</h4>
+          <a href="../../services/index.html">ComputeSight Services</a>
+          <a href="../../solutions/custom-ai/index.html">Custom AI Solutions</a>
+          <a href="../../solutions/computer-vision/index.html">Computer Vision Development</a>
+          <a href="../../pricing/index.html">Pricing</a>
+          <a href="../../contact/index.html">Contact sales</a>
+        </nav>
+        <nav class="footer-col" aria-label="Company">
+          <h4>Company</h4>
+          <a href="../../about/index.html">About</a>
+          <a href="../../careers/index.html">Careers</a>
+          <a href="../../blog/index.html">Blog</a>
+          <a href="../../index.html#lab">Live demo</a>
+          <a href="https://app.computesight.com/login">Log in</a>
+        </nav>
+        <nav class="footer-col" aria-label="Legal">
+          <h4>Legal</h4>
+          <a href="../../legal/privacy/index.html">Privacy policy</a>
+          <a href="../../legal/terms/index.html">Terms of use</a>
+          <a href="../../legal/cookies/index.html">Cookie policy</a>
+          <button class="link-btn" type="button" data-cookie-settings>Cookie settings</button>
+        </nav>
+      </div>
+      <div class="footer-inner">
+        <p class="small">© <span id="year"></span> ComputeSight. All rights reserved.</p>
+        <div class="socials"><a href="https://www.linkedin.com/company/computesight/" target="_blank" rel="noopener noreferrer" aria-label="ComputeSight on LinkedIn"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.03-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28zM5.34 7.43a2.06 2.06 0 110-4.13 2.06 2.06 0 010 4.13zM7.12 20.45H3.56V9h3.56v11.45zM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0z"/></svg></a><a href="../../blog/feed.xml" aria-label="RSS feed"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 4a16 16 0 0116 16h-3A13 13 0 004 7zm0 6a10 10 0 0110 10h-3a7 7 0 00-7-7zm2 6a2 2 0 110 4 2 2 0 010-4z"/></svg></a></div>
+      </div>
+    </div>
+  </footer>
+  <script src="../../js/config.js?v=15ca296fd4" defer></script>
+  <script src="../../js/main.js?v=15ca296fd4" defer></script>
+  <script src="../../js/blog.js?v=15ca296fd4" defer></script>
+</body>
+</html>
